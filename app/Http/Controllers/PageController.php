@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Service;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -13,6 +14,7 @@ class PageController extends Controller
 
     public function services()
     {
-        return view('pages.services');
+        $services = Service::get();
+        return view('pages.services')->with('services', $services);
     }
 }
