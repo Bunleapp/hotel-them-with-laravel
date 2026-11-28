@@ -2,12 +2,18 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
 
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get(
+    '/categories',
+    [
+        App\Http\Controllers\CategoryController::class,
+        'index'
+    ]
+);
 
-Route::get('/categories', [App\Http\Controllers\CategoryController::class, 'index']);
+// Page Routes
+Route::get('/', [App\Http\Controllers\PageController::class, 'index'])->name('pages.home');
+Route::get('/services', [App\Http\Controllers\PageController::class, 'services'])->name('pages.services');
